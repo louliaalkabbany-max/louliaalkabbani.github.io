@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لوليا القباني • UI/UX Designer & Frontend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;600;700&family=Reem+Kufi:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #ff85a2;
+      --primary-dark: #e06585;
+      --secondary: #a78bfa;
+      --bg: #fff5f9;
+      --text: #2d1b24;
+      --gray: #6b5e66;
+      --light: #fdf2f8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    /* Header & Hero */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 245, 249, 0.7);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s;
+    }
+
+    header.scrolled {
+      background: rgba(255, 245, 249, 0.95);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-left: 2.5rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--primary);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -6px;
+      right: 0;
+      background: var(--primary);
+      transition: width 0.35s ease;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+      left: 0;
+      right: auto;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 8rem;
+      background: linear-gradient(135deg, #fff5f9 0%, #ffe8f0 100%);
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .hello {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: inline-block;
+      animation: wave 2.5s infinite;
+    }
+
+    @keyframes wave {
+      0%,100% { transform: rotate(0deg); }
+      20% { transform: rotate(-15deg); }
+      40% { transform: rotate(10deg); }
+      60% { transform: rotate(-10deg); }
+      80% { transform: rotate(5deg); }
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: var(--gray);
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s;
+      box-shadow: 0 8px 25px rgba(255,133,162,0.35);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px rgba(255,133,162,0.45);
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      margin-right: 1.5rem;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Floating shapes */
+    .floating {
+      position: absolute;
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+      animation: float 12s infinite ease-in-out;
+    }
+
+    .shape1 { width: 180px; height: 180px; background: rgba(255,133,162,0.15); top: 15%; left: 8%; animation-delay: 0s; }
+    .shape2 { width: 140px; height: 140px; background: rgba(167,139,250,0.2); bottom: 20%; right: 10%; animation-delay: 4s; }
+    .shape3 { width: 220px; height: 220px; background: rgba(255,133,162,0.1); top: 45%; right: 15%; animation-delay: 8s; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-35px) rotate(6deg); }
+    }
+
+    /* Sections */
+    section {
+      padding: 10rem 0 8rem;
+    }
+
+    h2 {
+      font-size: 3.5rem;
+      text-align: center;
+      margin-bottom: 4rem;
+      color: var(--primary);
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      width: 80px;
+      height: 4px;
+      background: var(--primary);
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 60px rgba(255,133,162,0.25);
+    }
+
+    .project-img {
+      height: 240px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .project-card:hover .project-img img {
+      transform: scale(1.08);
+    }
+
+    .project-info {
+      padding: 1.8rem 2rem;
+    }
+
+    .project-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      background: #ffe6ee;
+      color: var(--primary);
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 4rem 0 2rem;
+    }
+
+    .social-links a {
+      color: white;
+      font-size: 1.8rem;
+      margin: 0 1rem;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      transform: translateY(-6px);
+      color: #ffe6ee;
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding-top: 6rem; text-align: center; }
+      nav { display: none; } /* يمكنك إضافة menu همبرغر لاحقاً */
+      h1 { font-size: 3.5rem; }
+      .btn { padding: 0.8rem 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <a href="#" class="logo">لوليا</a>
+    <nav>
+      <a href="#home" class="active">الرئيسية</a>
+      <a href="#projects">أعمالي</a>
+      <a href="#about">عني</a>
+      <a href="#contact">تواصلوا معي</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hello">مرحباً! ✧</div>
+        <h1>أنا <span>لوليا القباني</span><br>مصممة واجهات & مبرمجة</h1>
+        <p>أحب أصمم تجارب مستخدم جميلة وأحولها لواقع بكود نظيف وممتع ♡</p>
+        
+        <div>
+          <a href="#projects" class="btn">شوفي أعمالي!</a>
+          <a href="#contact" class="btn btn-outline">كلمني</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="floating shape1"></div>
+    <div class="floating shape2"></div>
+    <div class="floating shape3"></div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2>أعمالي المفضلة</h2>
+      
+      <div class="projects-grid">
+        <!-- مثال مشروع 1 -->
+        <div class="project-card">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="مشروع 1">
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">تطبيق توصيل طعام</h3>
+            <p>تصميم وتطوير تجربة مستخدم سلسة لتطبيق توصيل سريع</p>
+            <div class="tags">
+              <span class="tag">UI/UX</span>
+              <span class="tag">Figma</span>
+              <span class="tag">React</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- مثال مشروع 2 -->
+        <div class="project-card">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1555066931-bf19c9d1087f?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="مشروع 2">
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">Dashboard مالي</h3>
+            <p>تصميم داشبورد إدارة مالية عصري وسهل الاستخدام</p>
+            <div class="tags">
+              <span class="tag">Dashboard</span>
+              <span class="tag">UI Design</span>
+              <span class="tag">Tailwind</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- أضيفي المزيد من المشاريع هنا ♡ -->
+      </div>
+    </div>
+  </section>
+
+  <!-- يمكنك إضافة قسم About و Contact بنفس الأسلوب -->
+
+  <footer>
+    <div class="container">
+      <h2 style="color:white; margin-bottom:1.5rem;">لنعمل معاً! ♡</h2>
+      <div class="social-links">
+        <a href="#">Behance</a>
+        <a href="#">Dribbble</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+      </div>
+      <p style="margin-top:2rem; opacity:0.9;">© 2026 Loulia Al-Qubani • Made with ♡ & lots of coffee</p>
+    </div>
+  </footer>
+
+  <script>
+    // تغيير ستايل الهيدر عند السكرول
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // تفعيل الـ active link (اختياري - بسيط)
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
